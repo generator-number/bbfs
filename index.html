@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AngMa Number Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#87CEFA;
+  --button:#4682B4;
+  --dark:#333333;
+  --white:#ffffff;
+}
+html,body{
+  margin:0;
+  background:var(--page);
+  color:var(--white);
+  font-family:Raleway,Arial,sans-serif;
+}
+#angma-app{
+  margin:auto;
+  max-width:480px;
+  min-height:100vh;
+  padding:15px 14px 12px;
+  background:var(--page);
+  color:var(--white);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-sizing:border-box;
+  font-size:12px;
+}
+#angma-app *{box-sizing:border-box;font-family:Raleway,Arial,sans-serif}
+#angma-app .heading{
+  font-size:19px;
+  font-weight:700;
+  text-align:center;
+  margin:0 0 2px;
+  line-height:1.3;
+  color:var(--dark);
+}
+#angma-app .calc{
+  display:inline-block;
+  width:17px;
+  height:17px;
+  vertical-align:-2px;
+  margin:0 3px;
+}
+#angma-app .input-wrap{
+  height:39px;
+  border:1px solid var(--dark);
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  padding:0 10px;
+  gap:8px;
+  background:var(--button);
+  color:var(--white);
+}
+#angma-app input{
+  min-width:0;
+  flex:1;
+  height:100%;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:var(--white);
+  font-size:19px;
+  font-weight:700;
+  font-family:inherit;
+}
+#angma-app input::placeholder{color:var(--white)}
+#angma-app .reset-text{font-size:12px;font-weight:700;cursor:pointer;color:var(--white)}
+#angma-app .generate-row{display:flex;gap:8px}
+#angma-app button{font-family:inherit;cursor:pointer}
+#angma-app .gen{
+  flex:1;
+  min-width:0;
+  height:35px;
+  border:1px solid var(--dark);
+  border-radius:5px;
+  background:var(--button);
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+}
+#angma-app textarea{
+  display:block;
+  width:100%;
+  height:99px;
+  min-height:99px;
+  max-height:99px;
+  resize:none;
+  overflow:auto;
+  border:1px solid var(--dark);
+  border-radius:6px;
+  background:var(--button);
+  color:var(--dark);
+  padding:7px 9px;
+  font-family:inherit;
+  font-size:16px;
+  line-height:1.5;
+  outline:none;
+}
+#angma-app .copy-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:30px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--white);
+  background:var(--button);
+  border:1px solid var(--dark);
+  border-radius:5px;
+}
+#angma-app .copy-btn{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  border:0;
+  background:transparent;
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+  padding:3px;
+}
+#angma-app .copy-icon{width:16px;height:16px;display:block}
+#angma-app #sourceBox,#angma-app #copySource{display:none}
+#angma-app #copySource{display:none}
+#angma-app .copy-row:has(#copySource){display:none}
+#angma-app .final-title{
+  font-size:19px;
+  font-weight:700;
+  text-align:center;
+  margin:16px 0 0;
+  line-height:1.3;
+  color:var(--dark);
+}
+#angma-app .pen-icon{font-size:12px;vertical-align:0}
+#angma-app .filter-area{display:flex;flex-direction:column;gap:8px}
+#angma-app .filter-group{display:flex;flex-direction:column;gap:5px;min-width:0}
+#angma-app .filter-head{display:flex;align-items:center;gap:0;min-width:0}
+#angma-app .group-name{
+  width:65px;
+  flex:0 0 65px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--dark);
+}
+#angma-app .manual-input{
+  height:29px;
+  flex:1;
+  min-width:0;
+  border:1px solid var(--dark);
+  border-left:0;
+  border-radius:0 4px 4px 0;
+  padding:0 8px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--white);
+  background:var(--button);
+  outline:none;
+  margin:0;
+}
+#angma-app .position-label{
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  border:1px solid var(--dark);
+  border-right:0;
+  border-radius:4px 0 0 4px;
+  padding:0 6px 0 4px;
+  flex:0 0 65px;
+  width:65px;
+  min-width:65px;
+  background:var(--button);
+  color:var(--white);
+  margin:0;
+}
+#angma-app .position-separator{
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 12px;
+  width:12px;
+  font-size:13px;
+  font-weight:700;
+  border-top:1px solid var(--dark);
+  border-bottom:1px solid var(--dark);
+  background:var(--button);
+  color:var(--white);
+}
+#angma-app .filter-buttons{display:flex;gap:5px;flex:1;min-width:0}
+#angma-app .general-section-spacer{height:10px;flex:0 0 10px}
+#angma-app .general-controls{gap:5px;width:100%}
+#angma-app .general-controls .filter{font-size:12px;padding:0 2px}
+#angma-app .filter{
+  height:29px;
+  flex:1;
+  min-width:0;
+  padding:0 3px;
+  border:1px solid var(--dark);
+  border-radius:4px;
+  background:var(--button);
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+#angma-app .filter.active,#angma-app .filter:active{
+  background:#315f82;
+  color:var(--white);
+  border-color:var(--dark);
+}
+#angma-app .category-row{display:flex;gap:6px}
+#angma-app .include-row{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+}
+#angma-app .include-row input{
+  height:35px;
+  min-width:0;
+  min-height:35px;
+  flex:1 1 0;
+  width:0;
+  border:1px solid var(--dark);
+  border-radius:5px;
+  background:var(--button);
+  color:var(--white);
+  padding:0 9px;
+  font-size:14px;
+  font-weight:700;
+  text-align:center;
+  outline:none;
+}
+#angma-app .include-row button{
+  height:35px;
+  min-height:35px;
+  min-width:0;
+  flex:1 1 0;
+  width:0;
+  padding:0 6px;
+  border:1px solid var(--dark);
+  border-radius:5px;
+  background:var(--button);
+  color:var(--white);
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+#angma-app .include-row button.active{
+  background:#315f82;
+  color:var(--white);
+  border-color:var(--dark);
+}
+#angma-app .status{min-height:0;height:0;text-align:center;font-size:12px;line-height:0;color:var(--dark)}
+#angma-app footer{
+  margin-top:8px;
+  padding-top:0;
+  text-align:center;
+  color:var(--dark);
+  font-size:12px;
+  line-height:1.7;
+  background:transparent;
+  border:0;
+}
+#angma-app footer .footer-city,#angma-app footer .footer-datetime,#angma-app footer .footer-copyright{display:block}
+@media(max-width:360px){
+  #angma-app{padding-left:10px;padding-right:10px}
+  #angma-app .group-name{width:58px;flex-basis:58px}
+  #angma-app .position-label{width:58px;flex-basis:58px}
+  #angma-app .filter{font-size:12px;padding:0 1px}
+  #angma-app .filter-head{gap:0}
+  #angma-app .position-label{margin:0;flex-basis:58px;width:58px}
+  #angma-app .position-separator{flex-basis:12px;width:12px;margin:0}
+}
+
+/* Revisi input dan kotak hasil */
+#angma-app .input-wrap{
+  background:#ffffff;
+  color:#333333;
+}
+#angma-app #digits{
+  color:#333333;
+}
+#angma-app .reset-text{
+  color:#555555;
+  font-size:18px;
+}
+#angma-app .manual-input{
+  background:#ffffff;
+  color:#333333;
+}
+#angma-app #finalBox{
+  background:#ffffff;
+  color:#333333;
+}
+#angma-app .include-row button{order:1}
+#angma-app .include-row input{
+  order:2;
+  background:#ffffff;
+  color:#333333;
+  font-size:19px;
+}
+
+/* Revisi label posisi dan baris Total / Copy */
+#angma-app .position-label{
+  background:#ffffff;
+  color:#333333;
+}
+#angma-app .copy-row{
+  min-height:39px;
+  height:39px;
+  font-size:19px;
+  color:#ffffff;
+}
+#angma-app .copy-btn{
+  font-size:19px;
+  line-height:1.2;
+}
+#angma-app .copy-icon{
+  width:19px;
+  height:19px;
+}
+
+/* Revisi lanjutan: hanya perubahan yang disetujui */
+#angma-app .generate-row .gen {
+  height: 30px;
+}
+
+/* Jarak total dari tombol digit ke baris All: 15px */
+#angma-app .general-section-spacer {
+  height: 0;
+  flex: 0 0 0;
+  margin-top: -5px;
+}
+
+/* Label posisi dan input: ukuran huruf +1px */
+#angma-app .position-label {
+  width: 118px;
+  min-width: 118px;
+  flex: 0 0 118px;
+  font-size: 13px;
+  padding-left: 8px;
+}
+
+#angma-app .manual-input {
+  font-size: 13px;
+}
+
+/* Garis pembatas vertikal berada di tengah area pemisah */
+#angma-app .position-separator {
+  position: relative;
+  font-size: 0;
+  color: transparent;
+  background: #ffffff;
+  border-top: 0;
+  border-bottom: 0;
+}
+#angma-app .position-separator::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid #000000;
+}
+
+/* Spesific Number */
+#angma-app .include-row button {
+  font-size: 13px;
+}
+
+/* Total / Copy: tulisan dan ikon 17px, tinggi menyesuaikan */
+#angma-app .copy-row {
+  height: auto;
+  min-height: 31px;
+  padding: 2px 0;
+  font-size: 17px;
+}
+#angma-app .copy-btn {
+  font-size: 17px;
+  line-height: 1.2;
+}
+#angma-app .copy-icon {
+  width: 17px;
+  height: 17px;
+}
+
+@media(max-width:360px) {
+  #angma-app .position-label {
+    width: 108px;
+    min-width: 108px;
+    flex-basis: 108px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="angma-app">
+<h1 class="heading">Number <svg class="calc" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> Generator</h1>
+<div class="input-wrap"><input id="digits" type="text" inputmode="numeric" autocomplete="off" aria-label="Masukkan angka"><span class="reset-text" id="inputReset" role="button" tabindex="0">Reset</span></div>
+<div class="generate-row"><button class="gen" data-length="2"># 2 Digit</button><button class="gen" data-length="3"># 3 Digit</button><button class="gen" data-length="4"># 4 Digit</button></div>
+<textarea id="sourceBox" rows="3" readonly aria-label="Hasil generate"></textarea>
+<div class="copy-row"><span>Total =</span><span id="sourceTotal">0</span><button class="copy-btn" id="copySource" type="button"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg>Copy</button></div>
+
+<div class="general-section-spacer"></div>
+<div class="filter-group"><div class="filter-head"><div class="filter-buttons general-controls"><button class="filter category active" data-category="all">All</button><button class="filter category" data-category="single">Single</button><button class="filter category" data-category="twin">Twin</button><button class="filter" data-group="general" data-kind="kecil">Small</button><button class="filter" data-group="general" data-kind="besar">Big</button><button class="filter" data-group="general" data-kind="ganjil">Odd</button><button class="filter" data-group="general" data-kind="genap">Even</button></div></div></div>
+<div class="filter-area" id="filterArea"><div class="filter-group"><div class="filter-head"><span class="group-name position-label"># • 1 st</span><span class="position-separator">|</span><input class="manual-input" data-position="ribuan" inputmode="numeric" maxlength="10" aria-label="Input angka # • 1 st"></div><div class="filter-buttons"><button class="filter" data-group="ribuan" data-kind="kecil">Small</button><button class="filter" data-group="ribuan" data-kind="besar">Big</button><button class="filter" data-group="ribuan" data-kind="ganjil">Odd</button><button class="filter" data-group="ribuan" data-kind="genap">Even</button></div></div><div class="filter-group"><div class="filter-head"><span class="group-name position-label"># • 2 nd</span><span class="position-separator">|</span><input class="manual-input" data-position="ratusan" inputmode="numeric" maxlength="10" aria-label="Input angka # • 2 nd"></div><div class="filter-buttons"><button class="filter" data-group="ratusan" data-kind="kecil">Small</button><button class="filter" data-group="ratusan" data-kind="besar">Big</button><button class="filter" data-group="ratusan" data-kind="ganjil">Odd</button><button class="filter" data-group="ratusan" data-kind="genap">Even</button></div></div><div class="filter-group"><div class="filter-head"><span class="group-name position-label"># • 3 rd</span><span class="position-separator">|</span><input class="manual-input" data-position="puluhan" inputmode="numeric" maxlength="10" aria-label="Input angka # • 3 rd"></div><div class="filter-buttons"><button class="filter" data-group="puluhan" data-kind="kecil">Small</button><button class="filter" data-group="puluhan" data-kind="besar">Big</button><button class="filter" data-group="puluhan" data-kind="ganjil">Odd</button><button class="filter" data-group="puluhan" data-kind="genap">Even</button></div></div><div class="filter-group"><div class="filter-head"><span class="group-name position-label"># • 4 th</span><span class="position-separator">|</span><input class="manual-input" data-position="ekor" inputmode="numeric" maxlength="10" aria-label="Input angka # • 4 th"></div><div class="filter-buttons"><button class="filter" data-group="ekor" data-kind="kecil">Small</button><button class="filter" data-group="ekor" data-kind="besar">Big</button><button class="filter" data-group="ekor" data-kind="ganjil">Odd</button><button class="filter" data-group="ekor" data-kind="genap">Even</button></div></div>
+
+
+
+
+
+</div>
+
+<textarea id="finalBox" rows="3" readonly aria-label="Final Results"></textarea>
+<div class="include-row"><input id="includeDigits" type="text" inputmode="numeric" autocomplete="off" aria-label="Specific number"><button id="includeToggle" type="button">Spesific Number</button></div>
+<div class="copy-row"><span>Total =</span><span id="total">0</span><button class="copy-btn" id="copyFinal" type="button"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg>Copy</button></div>
+<div class="status" id="status"></div>
+<footer>
+  <div class="footer-city">Jakarta</div>
+  <div class="footer-datetime" id="footerDateTime">Wednesday, 16 December 2026 • 10:36:26</div>
+  <div class="footer-copyright">© AngMa . All Right Reserve</div>
+</footer>
+</div>
+<script>
+function updateFooterClock(){
+  const now = new Date();
+  const weekday = new Intl.DateTimeFormat('en-US', {weekday:'long'}).format(now);
+  const day = new Intl.DateTimeFormat('en-US', {day:'2-digit'}).format(now);
+  const month = new Intl.DateTimeFormat('en-US', {month:'long'}).format(now);
+  const year = new Intl.DateTimeFormat('en-US', {year:'numeric'}).format(now);
+  const time = new Intl.DateTimeFormat('en-GB', {
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+  }).format(now);
+  const display = document.getElementById('footerDateTime');
+  if (display) display.textContent = `${weekday}, ${day} ${month} ${year} • ${time}`;
+}
+updateFooterClock();
+setInterval(updateFooterClock, 1000);
+
+(()=>{const root=document.getElementById('angma-app');if(root.dataset.ready)return;root.dataset.ready='1';const $=id=>root.querySelector('#'+id),digits=$('digits'),sourceBox=$('sourceBox'),finalBox=$('finalBox'),status=$('status');let sourceNumbers=[],category='all',includeActive=false;const includeDigits=$('includeDigits'),includeToggle=$('includeToggle'),active=new Set();
+function combinations(n,inputDigits,index=0,prefix='',out=[]){if(prefix.length===n){out.push(prefix);return out}for(let i=index;i<inputDigits.length;i++)combinations(n,inputDigits,i,prefix+inputDigits[i],out);return out}
+function permutations(s){if(s.length<=1)return[s];const out=[];for(let i=0;i<s.length;i++){if(i&&s[i]===s[i-1])continue;for(const tail of permutations(s.slice(0,i)+s.slice(i+1)))out.push(s[i]+tail)}return out}
+function generate(length){const inputDigits=[...new Set(digits.value.split(''))];if(!inputDigits.length){status.textContent='Masukkan angka terlebih dahulu.';digits.focus();return}const result=[],seen=new Set();for(const group of combinations(length,inputDigits)){for(const item of permutations(group)){if(!seen.has(item)){seen.add(item);result.push(item)}}}sourceNumbers=result;sourceBox.value=result.join('*')+'#100';$('sourceTotal').textContent=result.length.toLocaleString('id-ID');active.clear();category='all';updateFinal()}
+function matchesDigit(d,kind){const n=Number(d);if(kind==='kecil')return n<=4;if(kind==='besar')return n>=5;if(kind==='ganjil')return n%2===1;return n%2===0}
+function matchesNumber(number,group,kind){if(group==='general')return [...number].some(d=>matchesDigit(d,kind));const positions={ekor:0,puluhan:1,ratusan:2,ribuan:3},index=positions[group];return index<number.length&&matchesDigit(number[number.length-1-index],kind)}
+function categoryMatch(n){const counts={};[...n].forEach(d=>counts[d]=(counts[d]||0)+1);const max=Math.max(...Object.values(counts));if(category==='single')return max===1;if(category==='twin')return n.length<=2||max<3;if(category==='triple')return max===3;if(category==='quarter')return max===4;return true}
+function updateFinal(){let list=sourceNumbers.filter(n=>categoryMatch(n));if(includeActive&&includeDigits.value){const requiredDigits=[...new Set(includeDigits.value)];list=list.filter(n=>requiredDigits.some(d=>n.includes(d)))}const manual=[...root.querySelectorAll('.manual-input')].filter(el=>el.value.trim());if(manual.length)list=list.filter(n=>manual.every(el=>{const pos={ekor:0,puluhan:1,ratusan:2,ribuan:3}[el.dataset.position];return el.value.includes(n[n.length-1-pos])}));if(active.size)list=list.filter(n=>[...active].every(key=>{const[g,k]=key.split(':');return matchesNumber(n,g,k)}));finalBox.value=list.length?list.join('*')+'#100':'';$('total').textContent=list.length.toLocaleString('id-ID');root.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.classList.contains('category')?b.dataset.category===category:active.has(b.dataset.group+':'+b.dataset.kind)));status.textContent=''}
+includeDigits.addEventListener('input',()=>includeDigits.value=includeDigits.value.replace(/[^0-9]/g,''));
+includeToggle.addEventListener('click',()=>{if(includeActive){includeActive=false;includeDigits.value='';includeToggle.classList.remove('active')}else{if(!includeDigits.value){status.textContent='Masukkan angka terlebih dahulu.';includeDigits.focus();return}includeActive=true;includeToggle.classList.add('active')}updateFinal()});
+root.querySelectorAll('[data-length]').forEach(b=>b.addEventListener('click',()=>generate(Number(b.dataset.length))));root.querySelectorAll('.filter:not(.category)').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.group+':'+b.dataset.kind;active.has(k)?active.delete(k):active.add(k);updateFinal()}));root.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;updateFinal()}));root.querySelectorAll('.manual-input').forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9]/g,'');updateFinal()}));
+function resetAll(){digits.value='';includeDigits.value='';includeActive=false;includeToggle.classList.remove('active');sourceNumbers=[];sourceBox.value='';$('sourceTotal').textContent='0';root.querySelectorAll('.manual-input').forEach(el=>el.value='');active.clear();category='all';updateFinal();digits.focus()}
+$('inputReset').addEventListener('click',resetAll);$('inputReset').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resetAll()}});digits.addEventListener('input',()=>digits.value=digits.value.replace(/[^0-9]/g,''));
+async function copyBox(box){if(!box.value)return;try{await navigator.clipboard.writeText(box.value);status.textContent=''}catch{box.focus();box.select();const ok=document.execCommand('copy');status.textContent=ok?'':'Tidak dapat menyalin hasil.';box.setSelectionRange(0,0)}}$('copySource').addEventListener('click',()=>copyBox(sourceBox));$('copyFinal').addEventListener('click',()=>copyBox(finalBox));
+})();
+</script>
+</body>
+</html>
